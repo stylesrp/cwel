@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Zasób nieodnaleziony</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background: #ffffff; }
+        iframe { width: 100%; height: 100%; border: none; }
+    </style>
+</head>
+<body>
+
+    <iframe id="viewer"></iframe>
+
+<script>
+// Zamiast fetch i bloba, spróbuj po prostu:
+window.onload = function() {
+    const iframe = document.getElementById('viewer');
+    // Ustawiamy ścieżkę bezpośrednio do pliku na serwerze
+    // To omija większość blokad ORB, bo przeglądarka ufa własnemu serwerowi
+    iframe.src = "v2/test.json"; 
+    
+    // Jeśli nadal widzisz tekst, wymuś przeładowanie samej ramki
+    iframe.onload = function() {
+        try {
+            if (iframe.contentDocument.contentType !== 'application/json') {
+                console.log("Mozilla uparta, próba wymuszenia...");
+            }
+        } catch(e) {
+            // Ignoruj błędy cross-origin
+        }
+    };
+};
+</script>
+</body>
+</html>
